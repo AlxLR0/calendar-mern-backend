@@ -19,6 +19,7 @@
     "express-validator": "^7.3.2",
     "js": "^0.1.0",
     "jsonwebtoken": "^9.0.3",
+    "moment": "^2.31.0",
     "mongoose": "^9.13.2"
   }
 }

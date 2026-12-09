@@ -9,6 +9,12 @@ const getEventos = (req, res = response) => {
 }
 
 const crearEvento = (req, res = response) => {
+
+
+
+    //verificar que tenga el evento
+    console.log(req.body);
+
     res.json({
         ok: true,
         msg: 'crearEvento'
