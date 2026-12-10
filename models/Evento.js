@@ -1,27 +1,39 @@
 const { Schema, model } = require('mongoose');
 
+
 const EventoSchema = Schema({
     title: {
         type: String,
-        require: true
+        required: true
     },
     start: {
         type: Date,
-        require: true
+        required: true
     },
 
     end: {
         type: Date,
-        require: true
+        required: true
     },
     notes: {
         type: String
     },
-    User: {
+    user: {
         type: Schema.Types.ObjectId,
-        ref: 'Usuario'
+        ref: 'Usuario',
+        required: true
     }
 
 });
+
+EventoSchema.method('toJSON', function () {
+    const { __v, _id, ...objetc } = this.toObject();
+    objetc.id = _id;
+    return objetc;
+});
+
+
+
+
 
 module.exports = model('Evento', EventoSchema);
